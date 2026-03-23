@@ -1,8 +1,12 @@
-let Loginbtn = document.getElementById("Loginbtn");
-let Signinbtn = document.getElementById("Signinbtn");
+const loginBtn  = document.getElementById("Loginbtn");
+//const signinBtn = document.getElementById("Signinbtn");
 
-if(Loginbtn){
-    Loginbtn.addEventListener("click",()=>{
-        setTimeout(()=>document.location = "/src/view/login.html",2000);
-    });
+// bouton Login
+loginBtn.addEventListener("click", handleLogin);
+
+function handleLogin() {
+    loginBtn.textContent = "loading...";
+    setTimeout(() => {
+        document.location = "login.html";
+    }, 2000);
 }
