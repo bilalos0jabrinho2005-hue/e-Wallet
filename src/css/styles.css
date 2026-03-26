@@ -1123,3 +1123,34 @@ footer {
     display: none;
   }
 }
+
+/* =====================
+   RECHARGE POPUP
+===================== */
+.rechargeForm {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  padding: 2rem;
+}
+
+.rechargeForm .popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.rechargeForm .popup-header h2 {
+  margin: 0;
+  color: #333;
+}
