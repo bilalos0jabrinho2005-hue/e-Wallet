@@ -200,33 +200,23 @@ function addtransactions(expediteur, destinataire, amount) {
   });
 }
 
-function transfer(expediteur, numcompte, amount) {
-  checkUser(numcompte)
-    .then(destinataire => {
-      console.log("Étape 1 : Destinataire trouvé —", destinataire.name);
-      return checkSolde(expediteur, amount)
-        .then(() => destinataire);
-    })
-    .then(destinataire => {
-      console.log("Étape 2 : Solde OK");
-      return updateSolde(expediteur, destinataire, amount)
-        .then(() => destinataire);
-    })
-    .then(destinataire => {
-      console.log("Étape 3 : Solde mis à jour");
-      return addtransactions(expediteur, destinataire, amount);
-    })
-    .then(() => {
-      console.log("Transfert réussi !");
-      alert("Transfert effectué avec succès !");
-      closeTransfer();
-    })
-    .catch(error => {
-      console.error("Erreur :", error);
-      alert(`Erreur : ${error}`);
-    });
+async function transfer(expediteur, numcompte, amount) {
+  try {
+    const destinataire = await checkUser(numcompte);
+    console.log("Étape 1 : Destinataire trouvé —", destinataire.name);
+    await checkSolde(expediteur, amount);
+    console.log("Étape 2 : Solde OK");
+    await updateSolde(expediteur, destinataire, amount);
+    console.log("Étape 3 : Solde mis à jour");
+    await addtransactions(expediteur, destinataire, amount);
+    console.log("Transfert réussi !");
+    alert("Transfert effectué avec succès !");
+    closeTransfer();
+  } catch (error) {
+    console.error("Erreur :", error);
+    alert(`Erreur : ${error}`);
+  }
 }
-
 function handleTransfer(e) {
   e.preventDefault();
 
@@ -290,33 +280,25 @@ function addRechargeTransaction(amount) {
 });
 }
 
-function recharge(amount, cardNum) {
-    console.log("DÉBUT DE LA RECHARGE...");
-    let cardTrouve;
-    checkCard(cardNum)
-        .then((card) => {
-            console.log("Étape 1: Carte trouvée -", card.type + "****" + card.numcards);
-            cardTrouve = card; 
-            return effectuer_recharge(amount, cardTrouve);
-        } )
-        .then((rechargeMessage) => {
-            console.log("Étape 2:", rechargeMessage);
-            return addRechargeTransaction(amount);
-        })
-        .then((addTransactionMessage) => {
-            console.log("Étape 3:", addTransactionMessage);
-            console.log(`Recharge de ${amount} MAD réussie!`);
-            renderDashboard();
-            sessionStorage.setItem("currentUser", JSON.stringify(user));
-            alert(`Recharge de ${amount} MAD effectuée avec succès !`);
-            closeRecharge(); 
-        })
-        .catch((erreur) => {
-          console.error("Échec de la recharge :", erreur);
-          alert(`Erreur : ${erreur}`);
-        });
+async function recharge(amount, cardNum) {
+  console.log("DÉBUT DE LA RECHARGE...");
+  try {
+    const card = await checkCard(cardNum);
+    console.log("Étape 1: Carte trouvée -", card.type + "****" + card.numcards);
+    const rechargeMessage = await effectuer_recharge(amount, card);
+    console.log("Étape 2:", rechargeMessage);
+    const addTransactionMessage = await addRechargeTransaction(amount);
+    console.log("Étape 3:", addTransactionMessage);
+    console.log(`Recharge de ${amount} MAD réussie!`);
+    renderDashboard();
+    sessionStorage.setItem("currentUser", JSON.stringify(user));
+    alert(`Recharge de ${amount} MAD effectuée avec succès !`);
+    closeRecharge();
+  } catch (erreur) {
+    console.error("Échec de la recharge :", erreur);
+    alert(`Erreur : ${erreur}`);
+  }
 }
-
 
 // Remplir le select de la section recharge
 const rechargeSourceCard = document.getElementById("rechargeSourceCard");
